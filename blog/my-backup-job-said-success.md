@@ -112,7 +112,7 @@ working.
 The next run took 34 minutes, archived 440 GB, and had 108,524 entries for
 immich instead of one. The full write-up, with the commands to reproduce and
 verify, is in the wiki:
-[borg backups of zfs snapshots come out empty](/wiki/borg-backups-of-zfs-snapshots-come-out-empty/).
+[[borg-backups-of-zfs-snapshots-come-out-empty|borg backups of zfs snapshots come out empty]].
 
 ## what I took from it
 
