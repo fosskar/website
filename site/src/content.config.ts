@@ -7,7 +7,6 @@ const noteSchema = z.object({
   date: z.coerce.date().optional(),
   type: z.string().default("note"),
   enableToc: z.boolean().optional(),
-  draft: z.boolean().default(false),
 });
 
 const wiki = defineCollection({

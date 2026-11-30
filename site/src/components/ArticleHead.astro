@@ -8,39 +8,44 @@ interface Props {
   datePrefix?: string;
 }
 const { title, description, date, datePrefix = "" } = Astro.props;
+const iso = date?.toISOString().slice(0, 10);
+const hasChips = Astro.slots.has("chips");
 ---
 
 <header class="article-head">
   <div class="topline"><slot name="topline" /></div>
   <h1>{title}</h1>
   {description && <p class="desc">{description}</p>}
-  <div class="meta">
-    {
-      date && (
-        <span class="date">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M8 2v4" />
-            <path d="M16 2v4" />
-            <rect width="18" height="18" x="3" y="4" rx="2" />
-            <path d="M3 10h18" />
-          </svg>
-          <time datetime={date.toISOString().slice(0, 10)}>
-            {datePrefix && `${datePrefix} `}{date.toISOString().slice(0, 10)}
-          </time>
-        </span>
-      )
-    }
-    <slot name="chips" />
-  </div>
+  {
+    (iso || hasChips) && (
+      <div class="meta">
+        {iso && (
+          <span class="date">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M3 10h18" />
+            </svg>
+            <span>
+              {datePrefix && `${datePrefix} `}
+              <time datetime={iso}>{iso}</time>
+            </span>
+          </span>
+        )}
+        <slot name="chips" />
+      </div>
+    )
+  }
 </header>
 
 <style>

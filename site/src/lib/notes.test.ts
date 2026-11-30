@@ -158,15 +158,17 @@ describe("resolveWikiLink", () => {
 });
 
 describe("noteSlugIndex", () => {
-  it("indexes normalized basenames recursively, excluding only the vault-root index.md", () => {
+  it("indexes normalized basenames recursively, excluding vault-root index.md and dot-dirs", () => {
     const root = makeTree({
       "index.md": "# obsidian home, not a site page",
+      ".obsidian/workspace.md": "",
+      ".trash/zfs-pools.md": "trashed duplicate must not collide",
       "nixos/ZFS Pools.md": "",
       "nixos/audio/pipewire.md": "",
       "homelab/index.md": "",
       "nixos/scratch.txt": "not markdown",
     });
-    // homelab/index.md counts; if the root index.md were included too,
+    // homelab/index.md counts; if the root index.md or .trash/ were included,
     // the collision check would throw instead of returning this set
     expect(noteSlugIndex(root)).toEqual(
       new Set(["zfs-pools", "pipewire", "index"]),

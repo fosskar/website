@@ -44,6 +44,7 @@ export default defineConfig({
           wikiLinkPlugin,
           {
             aliasDivider: "|",
+            permalinks: [...knownSlugs],
             pageResolver: (name: string) => [resolveWikiLink(name, knownSlugs)],
             hrefTemplate: (permalink: string) => `/wiki/${permalink}/`,
             wikiLinkClassName: "wikilink",

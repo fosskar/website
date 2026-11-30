@@ -16,17 +16,17 @@ export async function getStaticPaths() {
   assertUniqueSlugs(entries.map((e) => e.id));
   return entries.map((entry) => ({
     params: { slug: slugOf(entry.id) },
-    props: { entry },
+    props: { entry, all: entries },
   }));
 }
 
 interface Props {
   entry: CollectionEntry<"wiki">;
+  all: CollectionEntry<"wiki">[];
 }
-const { entry } = Astro.props;
+const { entry, all } = Astro.props;
 const { Content, headings } = await render(entry);
 const section = sectionOf(entry.id);
-const all = await getCollection("wiki");
 const toc = (entry.data.enableToc ?? true)
   ? headings.filter((h) => h.depth >= 2 && h.depth <= 3)
   : [];
@@ -56,9 +56,7 @@ const toc = (entry.data.enableToc ?? true)
           <nav slot="topline" aria-label="section">
             <a href="/wiki/">wiki</a> / <a href={sectionHref(section)}>{section}</a>
           </nav>
-          <Fragment slot="chips">
-            {entry.data.type !== "note" && <span class="chip">{entry.data.type}</span>}
-          </Fragment>
+          {entry.data.type !== "note" && <span slot="chips" class="chip">{entry.data.type}</span>}
         </ArticleHead>
         <Content />
       </article>

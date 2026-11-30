@@ -132,6 +132,19 @@ export function scanWikiLinks(
   return found;
 }
 
+// vault-root index.md is the obsidian home page, not a site page; dot-dirs
+// (.obsidian, .trash) live in the local vault and are never content
+function markdownFiles(dir: string): string[] {
+  return readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .map((p) => p.split(sep).join("/"))
+    .filter(
+      (p) =>
+        p.endsWith(".md") &&
+        p !== "index.md" &&
+        !p.split("/").some((s) => s.startsWith(".")),
+    );
+}
+
 /**
  * resolve every wikilink in every markdown file under `dirs`; throws with
  * the full list of broken links. runs at config load, where a throw
@@ -144,11 +157,7 @@ export function validateWikiLinks(
 ): void {
   const broken: string[] = [];
   for (const dir of dirs) {
-    const files = readdirSync(dir, { recursive: true, encoding: "utf8" })
-      .map((p) => p.split(sep).join("/"))
-      // vault-root index.md is the obsidian home page, not a site page
-      .filter((p) => p.endsWith(".md") && p !== "index.md");
-    for (const file of files) {
+    for (const file of markdownFiles(dir)) {
       const text = readFileSync(join(dir, file), "utf8");
       for (const { target, line } of scanWikiLinks(text)) {
         try {
@@ -166,10 +175,7 @@ export function validateWikiLinks(
 
 /** filesystem-backed slug index; also runs the collision check at config load */
 export function noteSlugIndex(wikiDir: string): Set<string> {
-  const ids = readdirSync(wikiDir, { recursive: true, encoding: "utf8" })
-    .map((p) => p.split(sep).join("/"))
-    // vault-root index.md is the obsidian home page, not a site page
-    .filter((p) => p.endsWith(".md") && p !== "index.md");
+  const ids = markdownFiles(wikiDir);
   assertUniqueSlugs(ids);
   return new Set(ids.map((id) => slugOf(id).replace(/ /g, "-").toLowerCase()));
 }

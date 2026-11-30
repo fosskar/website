@@ -28,9 +28,15 @@ const { Content } = await render(post);
       date={post.data.date}
     >
       <a slot="topline" href="/blog/">← blog</a>
-      <Fragment slot="chips">
-        {post.data.tags.map((tag) => <span class="chip">#{tag}</span>)}
-      </Fragment>
+      {
+        post.data.tags.length > 0 && (
+          <Fragment slot="chips">
+            {post.data.tags.map((tag) => (
+              <span class="chip">#{tag}</span>
+            ))}
+          </Fragment>
+        )
+      }
     </ArticleHead>
     <Content />
   </article>
