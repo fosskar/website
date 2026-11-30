@@ -11,7 +11,7 @@
     in
     {
       devShells.default = pkgs.mkShell {
-        name = "wiki";
+        name = "website";
         buildInputs = [
           nodejs
           pkgs.markdownlint-cli2
@@ -24,10 +24,11 @@
           # same evaluated fosskar.nix the nix build copies in
           mkdir -p "$root/site/src/generated"
           ln -sfn ${config.packages.default.siteData} "$root/site/src/generated/site-data.json"
-          echo "wiki dev environment (node_modules provided by nix)"
+          echo "website dev environment (node_modules provided by nix)"
           echo "  cd site && npm run dev      - live preview at localhost:4321"
           echo "  cd site && npm run build    - static site to site/dist/"
-          echo "  nix build                   - reproducible site build"
+          echo "  cd site && npm test         - unit tests"
+          echo "  nix build                   - reproducible site build (with cv pdfs)"
         '';
       };
     };

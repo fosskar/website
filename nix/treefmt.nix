@@ -6,8 +6,12 @@
         projectRootFile = "flake.nix";
         settings.global.excludes = [
           "*.gitignore"
+          "site/.astro/**"
+          "site/.cache/**"
           "site/dist"
           "site/dist/**"
+          "site/package-lock.json"
+          "site/src/generated/**"
           "result"
           "**/result"
           "flake.lock"

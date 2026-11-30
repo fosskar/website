@@ -1,12 +1,9 @@
 {
   perSystem =
-    { self', ... }:
+    { lib, self', ... }:
     {
       checks =
-        let
-          packages = builtins.mapAttrs (_: pkg: pkg) (self'.packages or { });
-          devShells = builtins.mapAttrs (_: shell: shell) (self'.devShells or { });
-        in
-        packages // devShells;
+        lib.mapAttrs' (name: lib.nameValuePair "package-${name}") (self'.packages or { })
+        // lib.mapAttrs' (name: lib.nameValuePair "devShell-${name}") (self'.devShells or { });
     };
 }

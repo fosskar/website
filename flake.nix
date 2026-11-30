@@ -1,5 +1,5 @@
 {
-  description = "personal wiki";
+  description = "personal website";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
