@@ -1,9 +1,14 @@
+{ inputs, ... }:
 {
   perSystem =
-    { config, ... }:
+    { config, pkgs, ... }:
     {
-      treefmt = {
-        projectRootFile = "flake.nix";
+      formatter = pkgs.treefmt.withConfig {
+        runtimeInputs = [
+          pkgs.nixfmt-rs
+          pkgs.prettier
+        ];
+
         settings.global.excludes = [
           "*.gitignore"
           "site/.astro/**"
@@ -16,17 +21,42 @@
           "**/result"
           "flake.lock"
         ];
-        programs = {
-          nixfmt.enable = true;
+
+        settings.formatter = {
+          nixfmt = {
+            command = "nixfmt";
+            includes = [ "*.nix" ];
+          };
           prettier = {
-            enable = true;
-            # never reformat code inside markdown fences; it mangles
-            # non-yaml syntax like helm's {{ .Values.name }}
-            settings.embeddedLanguageFormatting = "off";
+            command = "prettier";
+            options = [
+              "--write"
+              # never reformat code inside markdown fences; it mangles
+              # non-yaml syntax like helm's {{ .Values.name }}
+              "--embedded-language-formatting=off"
+            ];
+            includes = [
+              "*.cjs"
+              "*.css"
+              "*.html"
+              "*.js"
+              "*.json"
+              "*.json5"
+              "*.jsx"
+              "*.md"
+              "*.mdx"
+              "*.mjs"
+              "*.scss"
+              "*.ts"
+              "*.tsx"
+              "*.vue"
+              "*.yaml"
+              "*.yml"
+            ];
           };
         };
       };
 
-      formatter = config.treefmt.build.wrapper;
+      checks.treefmt = config.formatter.check inputs.self;
     };
 }
