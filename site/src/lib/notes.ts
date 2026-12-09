@@ -3,7 +3,7 @@ import { join, sep } from "node:path";
 
 // note identity: a note's slug is its basename (obsidian shortest-path
 // style), unique across the vault; notes route flat at /wiki/<slug>/.
-// this module is the only place that rule lives — the wikilink resolver
+// this module is the only place that rule lives; the wikilink resolver
 // in astro.config.ts and the wiki/home pages are adapters over it.
 
 export function slugOf(id: string): string {
@@ -148,7 +148,7 @@ function markdownFiles(dir: string): string[] {
 /**
  * resolve every wikilink in every markdown file under `dirs`; throws with
  * the full list of broken links. runs at config load, where a throw
- * actually fails the build — a throw inside the remark plugin only gets
+ * actually fails the build; a throw inside the remark plugin only gets
  * logged by the glob loader, which then ships the stale cached render.
  */
 export function validateWikiLinks(

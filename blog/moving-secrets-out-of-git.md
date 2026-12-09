@@ -38,8 +38,8 @@ until it doesn't:
 SQLite database and talks to machines over iroh (peer-to-peer QUIC with
 post-quantum key exchange, direct LAN addresses, and relay fallback).
 
-Compared to heavyweight vaults like OpenBao or HashiCorp Vault, there is no
-unseal ceremony, no token dance, and no cluster to babysit. It is one binary on
+Compared to heavyweight vaults like OpenBao or HashiCorp Vault, it skips unseal
+ceremonies, token rotation, and cluster management. It is one binary on
 my home server (`nixbox`), and it solves the exact problems git-based secrets
 create:
 
