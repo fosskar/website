@@ -1,4 +1,4 @@
-# website agent playbook
+# website
 
 Personal site published at `https://simon.fosskar.eu`: home page is `fosskar.nix`, plus blog, Obsidian wiki, about page, and printable CV built with Astro and Nix.
 
