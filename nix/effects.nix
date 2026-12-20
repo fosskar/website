@@ -7,7 +7,8 @@ in
   flake.herculesCI = _args: {
     onSchedule.update-flake-inputs = {
       when = {
-        hour = 21;
+        dayOfWeek = [ "Sun" ];
+        hour = 13;
         minute = 0;
       };
       # nixbot mounts a pushable clone of the effect's commit at
